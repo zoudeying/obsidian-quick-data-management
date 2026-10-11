@@ -271,7 +271,7 @@ export class FileHashManager {
             // 单个文件哈希计算失败不应中断整个构建过程。
             const msg = error instanceof Error ? error.message : String(error);
             dump(`FileHashManager: hash failed, skipping file: ${file.path}`, error);
-            console.warn(`[FastNoteSync] skipping file ${file.path}: ${msg}`);
+            console.warn(`[QuickDataManagement] skipping file ${file.path}: ${msg}`);
           }
         });
 

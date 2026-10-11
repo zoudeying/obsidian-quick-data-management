@@ -444,7 +444,7 @@ export async function scanVaultForSync(
           contentHash = await hashFileAsync(plugin.app, path);
           plugin.scannedConfigHashes.set(path, { hash: contentHash, mtime: stat.mtime, size: stat.size });
         } catch (e) {
-          console.warn(`[FastNoteSync] config hash failed, skipping: ${path}`, e);
+          console.warn(`[QuickDataManagement] config hash failed, skipping: ${path}`, e);
           continue;
         }
       } else {
@@ -461,7 +461,7 @@ export async function scanVaultForSync(
       });
     } catch (e) {
       const errorMsg = e instanceof Error ? e.message : String(e);
-      console.warn(`[FastNoteSync] skipping invalid config file ${path}: ${errorMsg}`);
+      console.warn(`[QuickDataManagement] skipping invalid config file ${path}: ${errorMsg}`);
       dump(`Error processing config file ${path}:`, e);
     }
   }

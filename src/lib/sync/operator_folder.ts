@@ -206,7 +206,7 @@ export const receiveFolderSyncModify = async function (data: { path: string, mti
             }
         }, { maxRetries: 5, retryInterval: 100 });
     } catch (e) {
-        dumpError(`[FastSync] Failed to receiveFolderSyncModify: ${normalizedPath}`, e);
+        dumpError(`[QuickDataManagement] Failed to receiveFolderSyncModify: ${normalizedPath}`, e);
         if (!checkAndNotifyCaseConflict(e, data.path, plugin, 'FolderModify')) {
             const message = e instanceof Error ? e.message : String(e);
             SyncLogManager.getInstance().addLog('receive', 'FolderModify', message, 'error', data.path);
@@ -254,7 +254,7 @@ export const receiveFolderSyncDelete = async function (data: { path: string, las
                         // skip the delete instead of force-recursing, wait for next sync round
                         // 超时后目录仍非空（可能有文件未下载完或用户新建了文件），放弃本次删除，
                         // 避免强制递归删除误删用户数据；等待下一轮同步重新判定
-                        dump(`[FastSync] Folder not empty after wait, skip delete: ${normalizedPath}`);
+                        dump(`[QuickDataManagement] Folder not empty after wait, skip delete: ${normalizedPath}`);
                         SyncLogManager.getInstance().addLog('receive', 'FolderDeleteSkipped', `目录非空，跳过删除，等待下轮同步: ${normalizedPath}`, 'cancelled', data.path);
                         return
                     }
@@ -289,7 +289,7 @@ export const receiveFolderSyncDelete = async function (data: { path: string, las
             }
         }, { maxRetries: 10, retryInterval: 200 });
     } catch (e) {
-        dumpError(`[FastSync] Failed to receiveFolderSyncDelete: ${normalizedPath}`, e);
+        dumpError(`[QuickDataManagement] Failed to receiveFolderSyncDelete: ${normalizedPath}`, e);
         const message = e instanceof Error ? e.message : String(e);
         SyncLogManager.getInstance().addLog('receive', 'FolderDelete', message, 'error', data.path);
         notifySyncFailureOnce(plugin, data.path, message);
@@ -367,7 +367,7 @@ export const receiveFolderSyncRename = async function (data: FolderSyncRenameMes
             }
         }, { maxRetries: 10, retryInterval: 100 });
     } catch (e) {
-        dumpError(`[FastSync] Failed to receiveFolderSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
+        dumpError(`[QuickDataManagement] Failed to receiveFolderSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
         if (!checkAndNotifyCaseConflict(e, data.path, plugin, 'FolderRename')) {
             const message = e instanceof Error ? e.message : String(e);
             SyncLogManager.getInstance().addLog('receive', 'FolderRename', message, 'error', data.path);

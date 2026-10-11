@@ -155,7 +155,7 @@ function scheduleNoteReupload(plugin: FastSync, path: string, currentHash: strin
     if (typeof plugin.isIgnoredFile === "function" && plugin.isIgnoredFile(file.path)) return;
     // eventEnter = false 绕过 isIgnoredFile 入口拦截（上面已单独确认不是远端写入中的路径）
     // eventEnter = false bypasses the isIgnoredFile entry check (verified above that no remote write is in progress)
-    void noteModify(file, plugin, false).catch((e) => dumpError(`[FastSync] Failed to re-upload note after ack mismatch: ${path}`, e));
+    void noteModify(file, plugin, false).catch((e) => dumpError(`[QuickDataManagement] Failed to re-upload note after ack mismatch: ${path}`, e));
   }, 0);
   guard.reuploadTimers.set(key, timer);
 }
@@ -491,7 +491,7 @@ export const receiveNoteSyncModify = async function (data: ReceiveMessage, plugi
             }
 
             if (!contentsMatch) {
-              dump(`[FastSync] Skip overwrite, local unsynced edit detected: ${normalizedPath}`)
+              dump(`[QuickDataManagement] Skip overwrite, local unsynced edit detected: ${normalizedPath}`)
 
               // If local unsynced edit exists or path is in conflict state, write/update the server's latest content into xxx.remote.md
               // 如果存在未同步的本地修改或已在冲突列表中，将服务端最新推送的内容写入/更新到远端备份文件 xxx.remote.md
@@ -502,7 +502,7 @@ export const receiveNoteSyncModify = async function (data: ReceiveMessage, plugi
                   remoteContent: data.content || "",
                   createBaseIfMissing: () => plugin.app.vault.read(file),
                 },
-                `[FastSync] Failed to update remote backup file: ${normalizedPath}`,
+                `[QuickDataManagement] Failed to update remote backup file: ${normalizedPath}`,
               );
 
               // Keep path in the conflict list and refresh the status bar
@@ -518,9 +518,9 @@ export const receiveNoteSyncModify = async function (data: ReceiveMessage, plugi
             if (plugin.syncState.conflictedPaths.has(normalizedPath)) {
               clearConflictPath(plugin, normalizedPath)
               void clearConflictBackupsForPath(plugin, normalizedPath).catch((err) =>
-                dumpError(`[FastSync] Failed to clear converged conflict backups: ${normalizedPath}`, err),
+                dumpError(`[QuickDataManagement] Failed to clear converged conflict backups: ${normalizedPath}`, err),
               )
-              dump(`[FastSync] Auto-resolved conflict on identical remote content: ${normalizedPath}`)
+              dump(`[QuickDataManagement] Auto-resolved conflict on identical remote content: ${normalizedPath}`)
             }
           }
 
@@ -570,7 +570,7 @@ export const receiveNoteSyncModify = async function (data: ReceiveMessage, plugi
       }
     }, { maxRetries: 5, retryInterval: 100 });
   } catch (e) {
-    dumpError(`[FastSync] Failed to receiveNoteSyncModify: ${normalizedPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveNoteSyncModify: ${normalizedPath}`, e);
     if (!checkAndNotifyCaseConflict(e, data.path, plugin, 'NoteModify')) {
       const message = e instanceof Error ? e.message : String(e);
       SyncLogManager.getInstance().addLog('receive', 'NoteModify', message, 'error', data.path);
@@ -751,7 +751,7 @@ export const receiveNoteSyncMtime = async function (data: ReceiveMtimeMessage, p
       }
     }, { maxRetries: 5, retryInterval: 100 });
   } catch (e) {
-    dumpError(`[FastSync] Failed to receiveNoteSyncMtime: ${normalizedPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveNoteSyncMtime: ${normalizedPath}`, e);
     if (!checkAndNotifyCaseConflict(e, data.path, plugin, 'NoteMtime')) {
       const message = e instanceof Error ? e.message : String(e);
       SyncLogManager.getInstance().addLog('receive', 'NoteMtime', message, 'error', data.path);
@@ -856,7 +856,7 @@ export const receiveNoteSyncDelete = async function (data: ReceiveMessage, plugi
       }
     }, { maxRetries: 5, retryInterval: 100 });
   } catch (e) {
-    dumpError(`[FastSync] Failed to receiveNoteSyncDelete: ${normalizedPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveNoteSyncDelete: ${normalizedPath}`, e);
     const message = e instanceof Error ? e.message : String(e);
     SyncLogManager.getInstance().addLog('receive', 'NoteDelete', message, 'error', data.path);
     notifySyncFailureOnce(plugin, data.path, message);
@@ -996,7 +996,7 @@ export const receiveNoteSyncRename = async function (data: { path: string, oldPa
       }
     }, { maxRetries: 10, retryInterval: 100 });
   } catch (e) {
-    dumpError(`[FastSync] Failed to receiveNoteSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveNoteSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
     if (!checkAndNotifyCaseConflict(e, data.path, plugin, 'NoteRename')) {
       const message = e instanceof Error ? e.message : String(e);
       SyncLogManager.getInstance().addLog('receive', 'NoteRename', message, 'error', data.path);
@@ -1066,7 +1066,7 @@ export const receiveNoteModifyAck = async function (data: { lastTime?: number; p
       currentMtime = 0
       currentSize = 0
       readFailed = true
-      dumpError(`[FastSync] Failed to read note content while verifying ack: ${path}`, e)
+      dumpError(`[QuickDataManagement] Failed to read note content while verifying ack: ${path}`, e)
     }
   }
   // 清理（取消/断线/卸载）发生在读取期间：放弃本次 Ack 的后续状态写入、timer 与补传

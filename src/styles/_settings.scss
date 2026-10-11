@@ -465,7 +465,8 @@
   cursor: pointer;
 }
 
-.fast-note-sync-progress-bar {
+.fast-note-sync-progress-bar,
+.fns-progress-bar {
   width: 60px;
   min-width: 60px;
   flex-shrink: 0;
@@ -476,7 +477,8 @@
   overflow: hidden;
   display: block;
 
-  .fast-note-sync-progress-fill {
+  .fast-note-sync-progress-fill,
+  .fns-progress-fill {
     display: block;
     height: 100%;
     background-color: var(--interactive-accent);
@@ -485,7 +487,8 @@
   }
 }
 
-.fast-note-sync-progress-check {
+.fast-note-sync-progress-check,
+.fns-progress-check {
   display: flex;
   align-items: center;
   color: var(--text-success);

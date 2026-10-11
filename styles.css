@@ -543,7 +543,8 @@
   cursor: pointer;
 }
 
-.fast-note-sync-progress-bar {
+.fast-note-sync-progress-bar,
+.fns-progress-bar {
   width: 60px;
   min-width: 60px;
   flex-shrink: 0;
@@ -554,7 +555,10 @@
   overflow: hidden;
   display: block;
 }
-.fast-note-sync-progress-bar .fast-note-sync-progress-fill {
+.fast-note-sync-progress-bar .fast-note-sync-progress-fill,
+.fast-note-sync-progress-bar .fns-progress-fill,
+.fns-progress-bar .fast-note-sync-progress-fill,
+.fns-progress-bar .fns-progress-fill {
   display: block;
   height: 100%;
   background-color: var(--interactive-accent);
@@ -562,12 +566,14 @@
   transition: width 0.05s linear;
 }
 
-.fast-note-sync-progress-check {
+.fast-note-sync-progress-check,
+.fns-progress-check {
   display: flex;
   align-items: center;
   color: var(--text-success);
 }
-.fast-note-sync-progress-check svg {
+.fast-note-sync-progress-check svg,
+.fns-progress-check svg {
   width: 16px;
   height: 16px;
 }

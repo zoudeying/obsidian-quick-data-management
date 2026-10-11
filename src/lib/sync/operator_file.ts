@@ -271,7 +271,7 @@ export const fileModify = async function (
 
   if (isLargeBinarySyncRisk(file.stat.size, plugin)) {
     dump(`Skip file modify for large attachment (${describeBinarySyncLimit(plugin)} limit): ${file.path}`, file.stat.size);
-    runtime.downloadStorage.notifyLargeFileSkipped(plugin, file.path, file.stat.size, `Fast Note Sync skipped large file: ${file.path}`);
+    runtime.downloadStorage.notifyLargeFileSkipped(plugin, file.path, file.stat.size, `Quick Data Management skipped large file: ${file.path}`);
     return;
   }
 
@@ -561,7 +561,7 @@ export const receiveFileUpload = async function (data: FileUploadMessage, plugin
   }
   if (isLargeBinarySyncRisk(file.stat.size, plugin)) {
     dump(`Skip file upload for large attachment (${describeBinarySyncLimit(plugin)} limit): ${data.path}`, file.stat.size);
-    runtime.downloadStorage.notifyLargeFileSkipped(plugin, data.path, file.stat.size, `Fast Note Sync skipped large file upload: ${data.path}`);
+    runtime.downloadStorage.notifyLargeFileSkipped(plugin, data.path, file.stat.size, `Quick Data Management skipped large file upload: ${data.path}`);
     plugin.recordSyncCompleted("file", data.pageIndex);
     return;
   }
@@ -833,7 +833,7 @@ export const receiveFileSyncUpdate = async function (data: ReceiveFileSyncUpdate
   clearSentFileUploadsForPath(plugin, data.path);
   if (isLargeBinarySyncRisk(data.size, plugin)) {
     dump(`Skip file download for large attachment (${describeBinarySyncLimit(plugin)} limit): ${data.path}`, data.size);
-    runtime.downloadStorage.notifyLargeFileSkipped(plugin, data.path, data.size, `Fast Note Sync skipped large file download: ${data.path}`);
+    runtime.downloadStorage.notifyLargeFileSkipped(plugin, data.path, data.size, `Quick Data Management skipped large file download: ${data.path}`);
     plugin.recordSyncCompleted("file", data.pageIndex);
     return;
   }
@@ -984,7 +984,7 @@ export const receiveFileSyncDelete = async function (data: ReceivePathMessage, p
       clearFileUploadStateForPath(plugin, data.path);
     }
   }, { maxRetries: 5, retryInterval: 100 }).catch((e) => {
-    dumpError(`[FastSync] Failed to receiveFileSyncDelete: ${normalizedPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveFileSyncDelete: ${normalizedPath}`, e);
     const message = e instanceof Error ? e.message : String(e);
     SyncLogManager.getInstance().addLog("receive", "FileDelete", message, "error", data.path);
     notifySyncFailureOnce(plugin, data.path, message);
@@ -1047,7 +1047,7 @@ export const receiveFileSyncMtime = async function (data: ReceiveMtimeMessage, p
       }
     }
   }, { maxRetries: 5, retryInterval: 100 }).catch((e) => {
-    dumpError(`[FastSync] Failed to receiveFileSyncMtime: ${normalizedPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveFileSyncMtime: ${normalizedPath}`, e);
     if (!checkAndNotifyCaseConflict(e, data.path, plugin, "FileMtime")) {
       const message = e instanceof Error ? e.message : String(e);
       SyncLogManager.getInstance().addLog("receive", "FileMtime", message, "error", data.path);
@@ -1459,7 +1459,7 @@ export const receiveFileSyncRename = async function (
       }
     }
   }, { maxRetries: 10, retryInterval: 100 }).catch((e) => {
-    dumpError(`[FastSync] Failed to receiveFileSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
+    dumpError(`[QuickDataManagement] Failed to receiveFileSyncRename: ${normalizedOldPath} -> ${normalizedNewPath}`, e);
     if (!checkAndNotifyCaseConflict(e, data.path, plugin, "FileRename")) {
       const message = e instanceof Error ? e.message : String(e);
       SyncLogManager.getInstance().addLog("receive", "FileRename", message, "error", data.path);
@@ -1727,7 +1727,7 @@ export const receiveFileUploadAck = async function (
       diskHash = await hashFileAsync(plugin.app, normalizePath(path));
       verified = true;
     } catch (e) {
-      dumpError(`[FastSync] FileUploadAck failed to read current attachment: ${path}`, e);
+      dumpError(`[QuickDataManagement] FileUploadAck failed to read current attachment: ${path}`, e);
     }
   }
   if (verified && diskHash === confirmedHash) {

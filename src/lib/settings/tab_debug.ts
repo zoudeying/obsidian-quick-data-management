@@ -53,33 +53,33 @@ async function startVersionInstall(ctx: SettingTabRenderContext, inputVersion: s
     confirmMsg,
     () => {
       void (async () => {
-        dump("[fast-note-sync] ConfirmModal confirmed. Disabling button...");
+        dump("[quick-data-management] ConfirmModal confirmed. Disabling button...");
 
         btn.disabled = true;
         const originalText = btn.textContent || "";
-        dump("[fast-note-sync] original button text:", originalText);
+        dump("[quick-data-management] original button text:", originalText);
         btn.textContent = $("setting.debug.version_installing") || "正在安装...";
 
         try {
           const source = ctx.plugin.settings.updateSource || "github";
-          const zipFileName = `fast-note-sync-v${latest}.zip`;
+          const zipFileName = `obsidian-quick-data-management-v${latest}.zip`;
           const pluginDir = getPluginDir(ctx.plugin);
 
           let url = "";
           if (source === "github") {
-            url = `https://github.com/haierkeys/obsidian-fast-note-sync/releases/download/${latest}/${zipFileName}`;
+            url = `https://github.com/zoudeying/obsidian-quick-data-management/releases/download/${latest}/${zipFileName}`;
           } else {
-            // CNB release URL format: releases/download/{version}/fast-note-sync-v{version}.zip
-            // CNB 链接格式：releases/download/{version}/fast-note-sync-v{version}.zip
-            url = `https://cnb.cool/haierkeys/obsidian-fast-note-sync/-/releases/download/${latest}/${zipFileName}`;
+            // CNB release URL format: releases/download/{version}/obsidian-quick-data-management-v{version}.zip
+            // CNB 链接格式：releases/download/{version}/obsidian-quick-data-management-v{version}.zip
+            url = `https://cnb.cool/zoudeying/obsidian-quick-data-management/-/releases/download/${latest}/${zipFileName}`;
           }
 
-          dump(`[fast-note-sync] preparing download. Source: ${source}, Tag: ${tag}, Zip: ${zipFileName}, Dir: ${pluginDir}, URL: ${url}`);
+          dump(`[quick-data-management] preparing download. Source: ${source}, Tag: ${tag}, Zip: ${zipFileName}, Dir: ${pluginDir}, URL: ${url}`);
           showSyncNotice($("ui.version.downloading_file", { file: zipFileName }) || `正在下载 ${zipFileName}...`);
 
           // 3. Download zip with requestUrl to bypass CORS and improve reliability.
           // 3. 跨域下载 Zip 包。
-          dump("[fast-note-sync] initiating requestUrl request to:", url);
+          dump("[quick-data-management] initiating requestUrl request to:", url);
           const response = await requestUrl({
             url: url,
             method: "GET",
@@ -200,7 +200,7 @@ export function renderDebugTools(ctx: SettingTabRenderContext, set: HTMLElement,
       await navigator.clipboard.writeText(buildDebugInfo(ctx.app, ctx.plugin));
       showSyncNotice($("setting.support.debug_desc"));
     } catch (e) {
-      console.error("[fast-note-sync] copy debug info failed:", e);
+      console.error("[quick-data-management] copy debug info failed:", e);
       // TODO(i18n): replace with localized key, e.g. $("setting.support.debug_copy_failed")
       // 待办（i18n）：替换为本地化键值，例如 $("setting.support.debug_copy_failed")
       showSyncNotice("Failed to copy debug info.");
@@ -223,7 +223,7 @@ export function renderDebugTools(ctx: SettingTabRenderContext, set: HTMLElement,
         await navigator.clipboard.writeText(buildDebugInfo(ctx.app, ctx.plugin));
         showSyncNotice($("setting.support.debug_desc"));
       } catch (e) {
-        console.error("[fast-note-sync] copy debug info failed:", e);
+        console.error("[quick-data-management] copy debug info failed:", e);
         // TODO(i18n): replace with localized key, e.g. $("setting.support.debug_copy_failed")
         // 待办（i18n）：替换为本地化键值，例如 $("setting.support.debug_copy_failed")
         showSyncNotice("Failed to copy debug info.");
@@ -233,7 +233,7 @@ export function renderDebugTools(ctx: SettingTabRenderContext, set: HTMLElement,
         $("ui.title.notice"),
         $("setting.support.issue_notice"),
         () => {
-          window.open("https://github.com/haierkeys/obsidian-fast-note-sync/issues", "_blank");
+          window.open("https://github.com/zoudeying/obsidian-quick-data-management/issues", "_blank");
         },
         $("ui.button.goto_feedback"),
         $("ui.button.cancel"),
@@ -244,7 +244,7 @@ export function renderDebugTools(ctx: SettingTabRenderContext, set: HTMLElement,
     const featureButton = debugDiv.createEl("button");
     featureButton.setText($("setting.support.feature"));
     featureButton.onclick = () => {
-      window.open("https://github.com/haierkeys/obsidian-fast-note-sync/issues", "_blank");
+      window.open("https://github.com/zoudeying/obsidian-quick-data-management/issues", "_blank");
     };
 
     const telegramButton = debugDiv.createEl("button");
